@@ -1,0 +1,46 @@
+<link rel="stylesheet" href="/style.css">
+
+<div class="feed-page">
+
+    <header class="navbar">
+        <h2>SocialApp</h2>
+        <a href="/logout">Logout</a>
+    </header>
+
+    <main class="feed-container">
+
+        <form class="create-post" action="/create-post" method="POST" enctype="multipart/form-data">
+            <input name="caption" placeholder="What's on your mind?" required />
+            <input type="file" name="image" required />
+            <button>Create Post</button>
+        </form>
+
+        <% posts.forEach(post => { %>
+            <div class="post-card">
+
+                <div class="post-header">
+                    <div class="avatar"></div>
+                    <span>Your Post</span>
+                </div>
+
+                <img src="/uploads/<%= post.image %>" class="post-image"/>
+
+                <div class="post-body">
+                    <p><%= post.caption %></p>
+
+                    <% if (post.userId === user.id) { %>
+                        <a href="/delete-post/<%= post.id %>" class="delete-btn">Delete</a>
+                    <% } %>
+                </div>
+
+            </div>
+        <% }) %>
+
+        <div class="pagination">
+            <a href="/feed?page=<%= page - 1 %>">Prev</a>
+            <a href="/feed?page=<%= page + 1 %>">Next</a>
+        </div>
+
+    </main>
+
+</div>
